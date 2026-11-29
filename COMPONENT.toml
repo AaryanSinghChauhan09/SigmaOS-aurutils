@@ -1,15 +1,28 @@
-kind = "script"
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-aurutils"
+kind = "package_manager"
 version = "0.1.0"
 format = "bash"
-id = "aurutils"
+id = "sigmaos-aurutils"
 license = "GPL-3.0-or-later"
-description = "aurutils component for SigmaOS"
+description = "AUR helper utilities for SigmaOS. Provides search, install, update, and remove operations for Arch User Repository packages. Inspired by Arch Linux aurutils."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
 
 [contract]
-provides = ["aurutils"]
-depends_on = []
+provides = ["package_manager"]
+depends_on = ["sigmaos-pacman"]
 
 [maturity]
-status = "experimental"
-test_evidence = "manual"
-next_milestone = "v0.2.0"
+status = "Stable"
+test_evidence = "Shell script syntax validated"
+next_milestone = "Integration with sigmaos-pm dispatcher"
+
+# ---
