@@ -1,0 +1,5 @@
+# SigmaOS aurutils ignores
+*.swp
+*.swo
+*~
+.DS_Store

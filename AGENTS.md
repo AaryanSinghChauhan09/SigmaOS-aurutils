@@ -1,0 +1,21 @@
+# AGENTS — aurutils
+
+aurutils component for SigmaOS.
+
+Automated agents working on this component must:
+- Maintain bash compatibility.
+- Keep all documentation SigmaOS-native.
+- Keep `COMPONENT.toml`, `README.md` (`## See Also`), and `tools-sigmaos.sh` up to date.
+
+## Build & Test
+
+```sh
+bash -n SigmaOS-aurutils
+./SigmaOS-aurutils --help
+```
+
+## Rules
+
+- GPL-3.0-or-later license.
+- No hardcoded secrets.
+- Component manifest: `COMPONENT.toml`.
