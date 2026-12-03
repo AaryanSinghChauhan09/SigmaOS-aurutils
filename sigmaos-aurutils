@@ -28,6 +28,41 @@ success() { echo -e "${GREEN}[aurutils]${RESET} $*"; }
 warn()    { echo -e "${YELLOW}[aurutils]${RESET} $*"; }
 err()     { echo -e "${RED}[aurutils]${RESET} $*" >&2; }
 
+# Package-manager shim: prefer the native SigmaOS pacman engine.
+# Translates pacman-style invocations (pm -Q foo, pm -S --noconfirm bar)
+# into sigmaos-pacman subcommands; falls back to system pacman.
+pm() {
+    if ! command -v sigmaos-pacman >/dev/null 2>&1; then
+        pacman "$@"
+        return
+    fi
+    case "${1:-}" in
+        -Q)
+            shift
+            sigmaos-pacman installed "$@"
+            ;;
+        -Qi)
+            shift
+            sigmaos-pacman info "$@"
+            ;;
+        -S|-Syu|-Sy)
+            shift
+            # Drop pacman-only flags; pass --needed through.
+            local args=()
+            while [[ $# -gt 0 ]]; do
+                case "$1" in
+                    --noconfirm|--assume-installed) shift ;;
+                    *) args+=("$1"); shift ;;
+                esac
+            done
+            sigmaos-pacman install "${args[@]}"
+            ;;
+        *)
+            sigmaos-pacman "$@"
+            ;;
+    esac
+}
+
 AUR_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/sigmaos/aur"
 AUR_SRC="${XDG_CACHE_HOME:-$HOME/.cache}/sigmaos/aur-src"
 AUR_API="https://aur.archlinux.org/rpc/v5"
@@ -217,9 +252,9 @@ cmd_install() {
         info "Installing build dependencies..."
         for dep in $deps; do
             # Check if already installed
-            if ! pacman -Q "$dep" &>/dev/null; then
+            if ! pm -Q "$dep" &>/dev/null; then
                 info "Installing dependency: $dep"
-                pacman -S --noconfirm "$dep" || warn "Failed to install $dep"
+                pm -S --noconfirm "$dep" || warn "Failed to install $dep"
             fi
         done
     fi
