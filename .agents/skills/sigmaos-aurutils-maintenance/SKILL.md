@@ -1,6 +1,6 @@
 ---
 name: sigmaos-aurutils-maintenance
-description: Maintain SigmaOS-aurutils (sigmaos): AUR helper utilities for SigmaOS. Provides search, install, update, and remove operations for Arch User Repository packages. Inspired by Arch Linux aurutils.
+description: "Maintain SigmaOS-aurutils (sigmaos): AUR helper utilities for SigmaOS. Provides search, install, update, and remove operations for Arch User Repository packages. Inspired by Arch Linux aurutils."
 ---
 
 # SigmaOS-aurutils Maintenance & Parity Skill
