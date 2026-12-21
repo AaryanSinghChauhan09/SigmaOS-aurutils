@@ -4,7 +4,7 @@ AUR helper utilities for SigmaOS. Provides search, install, update, and remove o
 
 ## Overview
 
-`SigmaOS-aurutils` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-aurutils` — AUR helper utilities for SigmaOS. Provides search, install, update, and remove operations for Arch User Repository packages. Inspired by Arch Linux aurutils. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
