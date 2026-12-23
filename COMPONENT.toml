@@ -8,6 +8,7 @@ kind = "package_manager"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-aurutils"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "AUR helper utilities for SigmaOS. Provides search, install, update, and remove operations for Arch User Repository packages. Inspired by Arch Linux aurutils."
 
